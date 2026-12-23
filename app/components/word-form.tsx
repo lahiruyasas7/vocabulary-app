@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useActionState, useState } from "react";
 import { useFormStatus } from "react-dom";
-import { MarkdownNotesEditor } from "./markdown-notes-editor";
+import { RichTextNotesEditor } from "./rich-text-notes-editor";
 
 const PARTS_OF_SPEECH = [
   { label: "Noun", value: "NOUN" },
@@ -255,7 +255,7 @@ export function WordForm({
 
       {/* Notes */}
       <Field label="Notes" hint="Optional" error={state?.errors?.notes?.[0]}>
-        <MarkdownNotesEditor
+        <RichTextNotesEditor
           defaultValue={defaultValues?.notes ?? ""}
           placeholder="Synonyms, context, memory hooks..."
           hasError={!!state?.errors?.notes}
