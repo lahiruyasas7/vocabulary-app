@@ -20,6 +20,7 @@ export const wordSchema = z.object({
     .max(1000, "Meaning must be less than 1000 characters"),
   sinhalaWord: z
     .string()
+    .trim()
     .max(500, "Sinhala Word must be less than 500 characters")
     .optional(),
   partOfSpeech: z.nativeEnum(PartOfSpeech, {
