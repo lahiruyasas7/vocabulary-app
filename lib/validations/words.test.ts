@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { PartOfSpeech } from "@/app/generated/prisma/enums";
+import { MAX_NOTES_LENGTH } from "@/lib/markdown-notes";
 import { exampleSentenceSchema, wordSchema } from "./words";
 
 describe("exampleSentenceSchema", () => {
@@ -242,19 +243,19 @@ describe("wordSchema", () => {
       expect(result.success).toBe(true);
     });
 
-    it("accepts notes with exactly 500 characters", () => {
+    it("accepts notes with exactly the maximum allowed length", () => {
       const result = wordSchema.safeParse({
         ...validWord,
-        notes: "a".repeat(500),
+        notes: "a".repeat(MAX_NOTES_LENGTH),
       });
 
       expect(result.success).toBe(true);
     });
 
-    it("rejects notes longer than 500 characters", () => {
+    it("rejects notes longer than the maximum allowed length", () => {
       const result = wordSchema.safeParse({
         ...validWord,
-        notes: "a".repeat(501),
+        notes: "a".repeat(MAX_NOTES_LENGTH + 1),
       });
 
       expect(result.success).toBe(false);
