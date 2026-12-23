@@ -1,4 +1,5 @@
 import { PhraseType, Register } from "@/app/generated/prisma/enums";
+import { MAX_NOTES_LENGTH } from "@/lib/markdown-notes";
 import { z } from "zod";
 
 export const exampleSentenceSchema = z
@@ -30,7 +31,10 @@ export const phraseSchema = z.object({
   notes: z
     .string()
     .trim()
-    .max(500, "Notes must be less than 500 characters")
+    .max(
+      MAX_NOTES_LENGTH,
+      `Notes must be less than ${MAX_NOTES_LENGTH} characters`,
+    )
     .optional(),
   exampleSentences: z
     .array(exampleSentenceSchema)

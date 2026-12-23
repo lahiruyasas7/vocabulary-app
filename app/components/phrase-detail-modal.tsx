@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useCallback, useState } from "react";
 import Link from "next/link";
+import dynamic from "next/dynamic";
 import { useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { deletePhrase } from "@/lib/actions/phrases";
@@ -12,6 +13,10 @@ import {
   REGISTER_STYLES
 } from "../types/phrases.type";
 import { ConfirmDialog } from "./conform-dialog";
+
+const MarkdownNote = dynamic(() =>
+  import("./markdown-note").then((module) => module.MarkdownNote),
+);
 
 interface PhraseDetailModalProps {
   phrase: {
@@ -206,9 +211,7 @@ export function PhraseDetailModal({ phrase, onClose }: PhraseDetailModalProps) {
                 <h3 className="text-[11px] font-bold text-gray-400 uppercase tracking-wider mb-1.5">
                   Notes
                 </h3>
-                <p className="text-sm text-gray-700 bg-amber-50 border border-amber-100 rounded-lg p-3">
-                  {phrase.notes}
-                </p>
+                <MarkdownNote content={phrase.notes} />
               </section>
             )}
 
